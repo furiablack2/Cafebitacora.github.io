@@ -16,6 +16,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-ap
 </head>
 <body>
 <style>
+.views{display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 16px;color:#f4efe3;opacity:.6;font-size:14px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.views[hidden]{display:none}
+.views svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.views b{font-weight:500}
 header{background:var(--band);color:#f4efe3;text-align:center;padding:30px 16px 22px}
 h1{margin:0 auto;display:inline-block;font-size:clamp(28px,9.5vw,44px);letter-spacing:.12em;padding:2px 0 2px .12em;border-block:3px solid var(--gold)}
 .sub{margin:12px 0 0;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
@@ -45,6 +49,7 @@ li p{margin:2px 0 0;color:var(--soft);font-size:14px;max-width:46ch}
 footer{text-align:center;color:var(--soft);font-size:14px;border-top:1px solid var(--line);margin:26px 18px 0;padding:18px 0 34px}
 </style>
 <header>
+<div class="views" id="views" hidden aria-label="Visitas / Views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg><b></b></div>
 <h1>CARTA</h1>
 </header>
 <nav>
@@ -186,6 +191,20 @@ li.has-photo{display:flex;gap:12px;align-items:flex-start}
   });
   lb.addEventListener("click",function(e){if(e.target!==im)close();});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!lb.hidden)close();});
+})();
+</script>
+<script>
+(function(){
+var el=document.getElementById('views');if(!el)return;
+var B='https://countapi.mileshilliard.com/api/v1/',K='bitacora_carta_8f3k2q',seen=false;
+try{seen=localStorage.getItem('carta_visto')==='1'}catch(e){}
+fetch(B+(seen?'get/':'hit/')+K).then(function(r){return r.json()}).then(function(d){
+  var n=parseInt(d&&d.value,10);
+  if(!isFinite(n)||n<0)return;
+  el.querySelector('b').textContent=n.toLocaleString('es-ES');
+  el.hidden=false;
+  if(!seen){try{localStorage.setItem('carta_visto','1')}catch(e){}}
+}).catch(function(){});
 })();
 </script>
 </body>
