@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bebidas</title>
+<style>
+/* one column, black header like the printed card, sticky category bar */
+:root{--bg:#faf8f3;--ink:#1c1b19;--soft:#66625a;--band:#1b1a17;--gold:#b8985a;--line:#ddd6c7;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161512;--ink:#f0ece2;--soft:#aaa498;--band:#0b0a09;--gold:#c9aa6c;--line:#38352e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161512;--ink:#f0ece2;--soft:#aaa498;--band:#0b0a09;--gold:#c9aa6c;--line:#38352e;color-scheme:dark}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.views{position:absolute;top:8px;right:14px;display:flex;align-items:center;gap:6px;margin:0;color:#f4efe3;opacity:.6;font-size:14px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.views[hidden]{display:none}
+.views svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.views b{font-weight:500}
+header{position:relative;background:var(--band);color:#f4efe3;text-align:center;padding:38px 16px 22px}
+h1{margin:0 auto;display:inline-block;font-size:clamp(28px,9.5vw,44px);letter-spacing:.12em;padding:2px 0 2px .12em;border-block:3px solid var(--gold)}
+.sub{margin:12px 0 0;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.sub .en{display:inline;margin-left:.6em;font-size:inherit;font-style:normal;color:inherit}
+.sub .es{display:inline}
+.es,.en{display:block}
+.en{font-style:italic;font-weight:400;color:var(--soft)}
+h2 .en{font-size:15px}
+h3 .en{font-size:14px}
+li p .en{margin-top:1px}
+nav{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px 16px}
+nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font-size:14px;border:1px solid var(--line);border-radius:14px;padding:5px 12px;text-align:center}
+nav .en{font-size:12px}
+main{max-width:620px;margin:0 auto;padding:0 18px 8px}
+section{scroll-margin-top:76px;padding-top:26px}
+h2{margin:0 0 4px;font-size:22px;text-align:center;text-wrap:balance}
+h2::after{content:"";display:block;width:48px;height:2px;background:var(--gold);margin:8px auto 0}
+.note{text-align:center;color:var(--soft);font-size:13px;margin:8px 0 0}
+ul{list-style:none;margin:14px 0 0;padding:0}
+li{margin-bottom:14px}
+.row{display:flex;align-items:baseline;gap:8px}
+h3{margin:0;font-size:16px;min-width:0}
+.row i{flex:1;min-width:14px;border-bottom:2px dotted var(--line)}
+.row b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.row .ask{font-weight:400;color:var(--soft)}
+li p{margin:2px 0 0;color:var(--soft);font-size:14px;max-width:46ch}
+footer{text-align:center;color:var(--soft);font-size:14px;border-top:1px solid var(--line);margin:26px 18px 0;padding:18px 0 34px}
+</style>
+<header>
+<div class="views" id="views" hidden aria-label="Visitas / Views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg><b></b></div>
+<h1>BEBIDAS</h1>
+</header>
+<main>
+<section id="cafes">
+<ul>
+<li><div class="row"><h3><span class="es">Vienés</span><span class="en" lang="en">Viennese</span></h3><i></i><b class="ask"><span class="es">consultar</span><span class="en" lang="en">ask us</span></b></div>
+<p><span class="es">Café con nata.</span><span class="en" lang="en">Coffee with whipped cream.</span></p></li>
+<li><div class="row"><h3><span class="es">Irlandés</span><span class="en" lang="en">Irish</span></h3><i></i><b class="ask"><span class="es">consultar</span><span class="en" lang="en">ask us</span></b></div>
+<p><span class="es">Café con whisky irlandés y nata.</span><span class="en" lang="en">Coffee with Irish whiskey and cream.</span></p></li>
+<li><div class="row"><h3><span class="es">Escocés</span><span class="en" lang="en">Scottish</span></h3><i></i><b class="ask"><span class="es">consultar</span><span class="en" lang="en">ask us</span></b></div>
+<p><span class="es">Café con whisky escocés y nata.</span><span class="en" lang="en">Coffee with Scotch whisky and cream.</span></p></li>
+<li><div class="row"><h3><span class="es">Bombón</span></h3><i></i><b class="ask"><span class="es">consultar</span><span class="en" lang="en">ask us</span></b></div>
+<p><span class="es">Café con leche condensada.</span><span class="en" lang="en">Espresso with condensed milk.</span></p></li>
+<li><div class="row"><h3><span class="es">Té rojo</span><span class="en" lang="en">Red tea</span></h3><i></i><b class="ask"><span class="es">consultar</span><span class="en" lang="en">ask us</span></b></div></li>
+<li><div class="row"><h3><span class="es">Té verde</span><span class="en" lang="en">Green tea</span></h3><i></i><b class="ask"><span class="es">consultar</span><span class="en" lang="en">ask us</span></b></div></li>
+<li><div class="row"><h3><span class="es">Manzanilla</span><span class="en" lang="en">Chamomile tea</span></h3><i></i><b class="ask"><span class="es">consultar</span><span class="en" lang="en">ask us</span></b></div></li>
+<li><div class="row"><h3><span class="es">Manzana y caramelo</span><span class="en" lang="en">Apple and caramel tea</span></h3><i></i><b class="ask"><span class="es">consultar</span><span class="en" lang="en">ask us</span></b></div></li>
+<li><div class="row"><h3><span class="es">Tila</span><span class="en" lang="en">Linden blossom tea</span></h3><i></i><b class="ask"><span class="es">consultar</span><span class="en" lang="en">ask us</span></b></div></li>
+<li><div class="row"><h3><span class="es">Regaliz</span><span class="en" lang="en">Liquorice tea</span></h3><i></i><b class="ask"><span class="es">consultar</span><span class="en" lang="en">ask us</span></b></div></li>
+<li><div class="row"><h3><span class="es">Menta</span><span class="en" lang="en">Mint tea</span></h3><i></i><b class="ask"><span class="es">consultar</span><span class="en" lang="en">ask us</span></b></div></li>
+<li><div class="row"><h3><span class="es">Anís</span><span class="en" lang="en">Aniseed tea</span></h3><i></i><b class="ask"><span class="es">consultar</span><span class="en" lang="en">ask us</span></b></div></li>
+</ul>
+</section>
+</main>
+<footer>
+<p><span class="es">También para llevar, consúltanos.</span><span class="en" lang="en">Also to take away, contact us.</span></p>
+<p><span class="es">IVA incluido.</span><span class="en" lang="en">Taxes included.</span></p>
+</footer>
+<style>
+li.has-photo{display:flex;gap:12px;align-items:flex-start}
+.has-photo .body{flex:1;min-width:0}
+.thumb{flex:none;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:none;cursor:zoom-in}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block}
+.thumb:focus-visible,#lb-close:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#lightbox{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:16px}
+#lightbox[hidden]{display:none}
+#lb-img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+#lb-close{position:absolute;top:12px;right:12px;width:44px;height:44px;font-size:22px;line-height:1;color:#fff;background:rgba(255,255,255,.15);border:0;border-radius:50%}
+</style>
+<div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada / Enlarged photo"><button type="button" id="lb-close" aria-label="Cerrar / Close">&#10005;</button><img id="lb-img" alt=""></div>
+<script>
+(function(){
+  var lb=document.getElementById("lightbox"),im=document.getElementById("lb-img"),last=null;
+  function close(){lb.hidden=true;document.body.style.overflow="";if(last)last.focus();}
+  document.querySelectorAll("[data-zoom]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var s=b.querySelector("img");im.src=s.src;im.alt=s.alt;last=b;
+      lb.hidden=false;document.body.style.overflow="hidden";document.getElementById("lb-close").focus();
+    });
+  });
+  lb.addEventListener("click",function(e){if(e.target!==im)close();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!lb.hidden)close();});
+})();
+</script>
+<script>
+(function(){
+var el=document.getElementById('views');if(!el)return;
+var B='https://countapi.mileshilliard.com/api/v1/',K='bitacora_bebidas_5m2x7p',seen=false;
+try{seen=localStorage.getItem('bebidas_visto')==='1'}catch(e){}
+fetch(B+(seen?'get/':'hit/')+K).then(function(r){return r.json()}).then(function(d){
+  var n=parseInt(d&&d.value,10);
+  if(!isFinite(n)||n<0)return;
+  el.querySelector('b').textContent=n.toLocaleString('es-ES');
+  el.hidden=false;
+  if(!seen){try{localStorage.setItem('bebidas_visto','1')}catch(e){}}
+}).catch(function(){});
+})();
+</script>
+</body>
+</html>
